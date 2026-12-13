@@ -298,6 +298,14 @@ class Store:
         for ids in self.dir.glob("*/*.ids"):
             self.done.update(ids.read_text().split())
         self.files = {}
+        if court not in COUNTS:                # брой по вид акт - за таблицата
+            c = {}
+            for gz in self.dir.glob("*/*.jsonl.gz"):
+                with gzip.open(gz, "rt", encoding="utf-8") as f:
+                    for line in f:
+                        k = json.loads(line).get("act_kind") or "?"
+                        c[k] = c.get(k, 0) + 1
+            COUNTS[court] = c
         log(f"{court}: вече свалени {len(self.done)} акта")
 
     def add(self, rec):
@@ -311,6 +319,8 @@ class Store:
         gz.write(json.dumps(rec, ensure_ascii=False) + "\n")
         ids.write(rec["guid"] + "\n")
         self.done.add(rec["guid"])
+        k = rec.get("act_kind") or "?"
+        COUNTS[self.court][k] = COUNTS[self.court].get(k, 0) + 1
 
     def flush(self):
         for gz, ids in self.files.values():
@@ -320,6 +330,7 @@ class Store:
 
 
 STORES = {}
+COUNTS = json.loads((STATE / "counts.json").read_text(encoding="utf-8")) if (STATE / "counts.json").exists() else {}
 ST = {}
 COUNT = {"found": 0, "numbers": 0, "skipped": 0}
 
@@ -331,9 +342,28 @@ def load_state():
     return {"task": 0, "year_i": 0, "kind_i": 0, "n": 1, "misses": 0, "done_tasks": []}
 
 
+def write_status():
+    """status.json за общата таблица: съд, период, докъде е стигнал, брой решения и други актове."""
+    out = []
+    for i, t in enumerate(PLAN):
+        c = COUNTS.get(t["court"], {})
+        st = "готово" if i < ST["task"] else ("чака" if i > ST["task"] else "върви")
+        at = ""
+        if i == ST["task"] and ST["year_i"] < len(t["case_years"]):
+            at = f'{t["case_years"][ST["year_i"]]} вид {t["kinds"][min(ST["kind_i"], len(t["kinds"]) - 1)]} № {ST["n"]}'
+        out.append({"court": t["court"], "label": t.get("label", t["court"]), "phase": t.get("phase", 1),
+                    "years": f'{t["case_years"][0]}-{t["case_years"][-1]}', "state": st, "at": at,
+                    "decisions": c.get("Решение", 0) + c.get("Присъда", 0),
+                    "other": sum(v for k, v in c.items() if k not in ("Решение", "Присъда"))})
+    (ROOT / "status.json").write_text(json.dumps({"repo": os.environ.get("GITHUB_REPOSITORY", ""),
+        "updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "tasks": out},
+        ensure_ascii=False, indent=1), encoding="utf-8")
+
+
 def save_state():
     ST["cycle_reqs"] = CYCLE
     STATE.mkdir(exist_ok=True)
+    (STATE / "counts.json").write_text(json.dumps(COUNTS, ensure_ascii=False, indent=1), encoding="utf-8")
     (STATE / STATE_NAME).write_text(json.dumps(ST, ensure_ascii=False, indent=1))
 
 
@@ -355,8 +385,9 @@ def commit(msg):
     for s in STORES.values():
         s.flush()
     save_state()
+    write_status()
     if os.environ.get("GITHUB_ACTIONS"):
-        push_safe(["data", "state"], msg)
+        push_safe(["data", "state", "status.json"], msg)
     LAST_COMMIT = time.time()
 
 
