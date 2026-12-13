@@ -2,7 +2,7 @@ name: legalacts archive
 
 on:
   schedule:
-    - cron: "*/10 * * * *"   # на 10 мин; пускане преди края на 30-минутната пауза спира веднага
+    - cron: "7 * * * *"   # резерва веднъж на час, ако веригата прекъсне; основно всяко пускане пуска следващото
   workflow_dispatch:
     inputs:
       minutes:
@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: write
+  actions: write     # за да пусне следващото пускане
 
 concurrency:
   group: legalacts
@@ -43,6 +44,7 @@ jobs:
           MAIL_FROM: ${{ secrets.MAIL_FROM }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git config user.name "archive-bot"
           git config user.email "archive-bot@users.noreply.github.com"

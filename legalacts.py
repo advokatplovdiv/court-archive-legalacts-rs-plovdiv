@@ -16,7 +16,7 @@ ECLI = ECLI:BG:<код на съда>:<година на акта>:<година
 
 Ограничение (Колио 13.12.2026): след CYCLE_LIMIT заявки (1400) - запис и пауза CYCLE_PAUSE (30 мин), после пак.
 Всеки цикъл е отделно пускане: след 1400 заявки скриптът записва и спира, а следващото пускане (нова машина,
-обикновено друго IP) тръгва чак след паузата; пускане преди края ѝ спира веднага, без да чака. Броячът и краят на паузата се пазят в state.
+обикновено друго IP) се пуска веднага от скрипта, изчаква паузата без заявки и продължава. Разписанието е резерва. Броячът и краят на паузата се пазят в state.
 plan.json "only_case_kinds": {"02": ["АНД", "ЧАНД"]} - за този вид сваля само тези дела (по "Вид на делото"),
 другите (НОХД, ЧНД...) се пропускат след първата заявка. "start": {"година": {"вид": номер}} - откъде да почне.
 """
@@ -148,7 +148,7 @@ def cycle_pause():
     ST["pause_until"] = time.time() + CYCLE_PAUSE
     log(f"ЦИКЪЛ: {CYCLE} заявки - пауза {CYCLE_PAUSE // 60} мин")
     commit(f"legalacts: {CYCLE} заявки - пауза {CYCLE_PAUSE // 60} мин {RUN_ID}")
-    log("  край на пускането - следващото тръгва на нова машина (друго IP) след паузата")
+    log("  край на пускането - следващото тръгва веднага на нова машина и там изчаква паузата")
     END = True                            # паузата не се чака тук: всеки цикъл е отделно пускане (Колио 13.12)
 
 
@@ -161,6 +161,25 @@ def wait_pause():
     ST["pause_until"] = 0
     CYCLE = 0
     save_state()
+
+
+def dispatch_next():
+    """Пуска веднага следващото пускане (нова машина). То изчаква паузата и продължава. Разписанието е само резерва."""
+    repo, tok = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_TOKEN")
+    if not (repo and tok):
+        return
+    for i in range(3):
+        try:
+            r = requests.post(f"https://api.github.com/repos/{repo}/actions/workflows/legalacts.yml/dispatches",
+                              json={"ref": "main"}, timeout=30,
+                              headers={"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github+json"})
+            if r.status_code == 204:
+                log("Пуснато е следващото пускане (нова машина)")
+                return
+            log(f"  следващото пускане не тръгна: {r.status_code} {r.text[:200]}")
+        except requests.RequestException as e:
+            log("  следващото пускане не тръгна:", e)
+        time.sleep(20)
 
 
 def wait_server(url):
@@ -465,11 +484,8 @@ def main():
     global CYCLE
     ST = load_state()
     CYCLE = ST.get("cycle_reqs", 0)
-    if ST.get("pause_until", 0) > time.time():
-        log(f"Паузата още не е свършила ({(ST['pause_until'] - time.time()) / 60:.0f} мин) - спирам, без да чакам")
-        return                            # следващото пускане по разписание тръгва на нова машина след паузата
     if ST.get("pause_until", 0):
-        wait_pause()                      # паузата е минала - нулира брояча
+        wait_pause()                      # новата машина изчаква остатъка от паузата без заявки, после нулира брояча
     elif CYCLE >= CYCLE_LIMIT:
         cycle_pause()
     log(f"legalacts {COURT or 'всички'}, пускане {RUN_ID}, пауза {PAUSE} сек, време {MAX_MINUTES} мин, MISS_LIMIT {MISS_LIMIT}, "
@@ -487,6 +503,8 @@ def main():
     log(f"Край: {COUNT['found']} акта, {COUNT['numbers']} номера, пропуснати (друг вид дело) {COUNT['skipped']}, "
         f"{REQS} заявки за {mins:.0f} мин, в текущия цикъл {CYCLE}")
     commit(f"legalacts: {RUN_ID}" + (f" (паузи {PAUSED_MIN} мин)" if PAUSED_MIN else ""))
+    if ST["task"] < len(PLAN) and not STOP:   # при отказ от сайта - не; резервата на час пробва пак
+        dispatch_next()                   # верига: всяко пускане пуска следващото
     if PAUSED_MIN or STOP:
         send_alert("Архив legalacts: пускането приключи с пауза",
                    f"Паузи общо {PAUSED_MIN} мин." + (" Сайтът отказваше до края." if STOP else ""), force=True)
