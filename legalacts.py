@@ -381,6 +381,9 @@ def fetch_one(task, store, e):
         return st
     meta = parse_details(r.text)
     LAST_FINAL = meta.get("act_kind", "") in FINAL_KINDS
+    ck = meta.get("case_kind", "")
+    if (re.search("частно", ck, re.I) or re.match("[ВК]?Ч", ck)) and meta.get("act_kind") in ("Определение", "Заповед"):
+        LAST_FINAL = True                 # по частно дело определението е крайният акт - не търсим .002 и следващи години (Колио 13.12)
     only = task.get("only_case_kinds", {}).get(e.split(":")[4][4:6])
     if only and meta.get("case_kind") not in only:
         LAST_FINAL = True                 # друг вид дело (напр. НОХД) - не сваляме и не търсим следващи актове
