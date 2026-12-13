@@ -1,0 +1,16 @@
+{
+ "repo": "advokatplovdiv/court-archive-legalacts-rs-plovdiv",
+ "updated": "2026-12-13 18:56 UTC",
+ "tasks": [
+  {
+   "court": "rs_plovdiv",
+   "label": "РС Пловдив",
+   "phase": 1,
+   "years": "2020-2010",
+   "state": "върви",
+   "at": "2020 вид 02 № 4",
+   "decisions": 1724,
+   "other": 1229
+  }
+ ]
+}
