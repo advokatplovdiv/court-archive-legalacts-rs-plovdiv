@@ -5,8 +5,24 @@
  "n": 7732,
  "misses": 0,
  "done_tasks": [],
- "pause_until": 1797405353.66433,
- "cycle_reqs": 1400,
+ "pause_until": 0,
+ "cycle_reqs": 0,
  "disc": 0,
- "blocked_runs": 0
+ "blocked_runs": 0,
+ "gapq": [
+  [
+   0,
+   2019
+  ]
+ ],
+ "gapv": 1,
+ "gapstats": {
+  "rs_plovdiv": {
+   "2020": {
+    "probed": 0,
+    "found_cases": 0,
+    "acts": 0
+   }
+  }
+ }
 }
