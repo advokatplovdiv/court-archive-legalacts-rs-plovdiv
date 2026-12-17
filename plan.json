@@ -60,6 +60,7 @@
    }
   },
   "label": "РС Пловдив",
-  "phase": 1
+  "phase": 1,
+  "only_decisions": true
  }
 ]
