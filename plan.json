@@ -61,6 +61,9 @@
   },
   "label": "РС Пловдив",
   "phase": 1,
-  "only_decisions": true
+  "act_kinds": [
+   "Решение",
+   "Определение"
+  ]
  }
 ]
