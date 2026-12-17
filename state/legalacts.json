@@ -5,8 +5,8 @@
  "n": 7732,
  "misses": 0,
  "done_tasks": [],
- "pause_until": 0,
- "cycle_reqs": 980,
+ "pause_until": 1797473652.4801211,
+ "cycle_reqs": 1400,
  "disc": 0,
  "blocked_runs": 0,
  "gapq": [
@@ -24,9 +24,9 @@
     "acts": 0
    },
    "2019": {
-    "probed": 15981,
-    "found_cases": 1592,
-    "acts": 1595
+    "probed": 16375,
+    "found_cases": 1618,
+    "acts": 1621
    }
   }
  },
@@ -71308,5 +71308,5 @@
    6186
   ]
  ],
- "gi": 15981
+ "gi": 16375
 }
