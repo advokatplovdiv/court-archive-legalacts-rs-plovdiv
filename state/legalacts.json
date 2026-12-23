@@ -5,8 +5,8 @@
  "n": 1,
  "misses": 0,
  "done_tasks": [],
- "pause_until": 0,
- "cycle_reqs": 1257,
+ "pause_until": 1798044584.2624078,
+ "cycle_reqs": 1400,
  "disc": 0,
  "blocked_runs": 0,
  "gapq": [
@@ -39,9 +39,9 @@
     "acts": 978
    },
    "2016": {
-    "probed": 3028,
-    "found_cases": 146,
-    "acts": 149
+    "probed": 3164,
+    "found_cases": 151,
+    "acts": 154
    }
   }
  },
@@ -60615,5 +60615,5 @@
    6292
   ]
  ],
- "gi": 3028
+ "gi": 3164
 }
