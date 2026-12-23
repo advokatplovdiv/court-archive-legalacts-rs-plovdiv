@@ -6,7 +6,7 @@
  "misses": 0,
  "done_tasks": [],
  "pause_until": 0,
- "cycle_reqs": 407,
+ "cycle_reqs": 922,
  "disc": 0,
  "blocked_runs": 0,
  "gapq": [
@@ -39,9 +39,9 @@
     "acts": 978
    },
    "2016": {
-    "probed": 6097,
-    "found_cases": 343,
-    "acts": 346
+    "probed": 6567,
+    "found_cases": 376,
+    "acts": 379
    }
   }
  },
@@ -60615,5 +60615,5 @@
    6292
   ]
  ],
- "gi": 6097
+ "gi": 6567
 }
