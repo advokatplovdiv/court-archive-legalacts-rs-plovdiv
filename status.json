@@ -1,16 +1,56 @@
 {
  "repo": "advokatplovdiv/court-archive-legalacts-rs-plovdiv",
- "updated": "2026-12-25 21:16 UTC",
+ "updated": "2026-12-25 21:47 UTC",
  "tasks": [
   {
    "court": "rs_plovdiv",
    "label": "РС Пловдив",
    "phase": 1,
-   "years": "2020-2010",
+   "years": "2020-2014",
    "state": "върви",
-   "at": "2015 вид 02 № 1944",
-   "decisions": 28723,
-   "other": 9572
+   "at": "2015 вид 02 № 2224",
+   "decisions": 28802,
+   "other": 9580
+  },
+  {
+   "court": "rs_razgrad",
+   "label": "РС Разград",
+   "phase": 1,
+   "years": "2020-2015",
+   "state": "чака",
+   "at": "",
+   "decisions": 0,
+   "other": 0
+  },
+  {
+   "court": "rs_kardzhali",
+   "label": "РС Кърджали",
+   "phase": 1,
+   "years": "2020-2015",
+   "state": "чака",
+   "at": "",
+   "decisions": 0,
+   "other": 0
+  },
+  {
+   "court": "rs_gotse_delchev",
+   "label": "РС Гоце Делчев",
+   "phase": 1,
+   "years": "2020-2015",
+   "state": "чака",
+   "at": "",
+   "decisions": 0,
+   "other": 0
+  },
+  {
+   "court": "rs_sevlievo",
+   "label": "РС Севлиево",
+   "phase": 1,
+   "years": "2020-2015",
+   "state": "чака",
+   "at": "",
+   "decisions": 0,
+   "other": 0
   }
  ]
 }
