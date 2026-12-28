@@ -11,12 +11,7 @@
  "cycle_reqs": 1000,
  "disc": 0,
  "blocked_runs": 0,
- "gapq": [
-  [
-   1,
-   2020
-  ]
- ],
+ "gapq": [],
  "gapv": 1,
  "gapstats": {
   "rs_plovdiv": {
@@ -51,6 +46,13 @@
     "acts": 1122
    },
    "2014": {
+    "probed": 0,
+    "found_cases": 0,
+    "acts": 0
+   }
+  },
+  "rs_razgrad": {
+   "2020": {
     "probed": 0,
     "found_cases": 0,
     "acts": 0
