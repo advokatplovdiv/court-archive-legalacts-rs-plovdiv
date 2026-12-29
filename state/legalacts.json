@@ -1,15 +1,16 @@
 {
- "task": 1,
- "year_i": 6,
+ "task": 2,
+ "year_i": 0,
  "kind_i": 0,
- "n": 1,
+ "n": 173,
  "misses": 0,
  "done_tasks": [
-  "rs_plovdiv"
+  "rs_plovdiv",
+  "rs_razgrad"
  ],
  "pause_until": 0,
- "cycle_reqs": 580,
- "disc": 0,
+ "cycle_reqs": 1110,
+ "disc": 1,
  "blocked_runs": 0,
  "gapq": [],
  "gapv": 1,
