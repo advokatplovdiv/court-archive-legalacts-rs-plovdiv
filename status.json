@@ -1,6 +1,6 @@
 {
  "repo": "advokatplovdiv/court-archive-legalacts-rs-plovdiv",
- "updated": "2026-12-29 16:42 UTC",
+ "updated": "2026-12-29 17:13 UTC",
  "tasks": [
   {
    "court": "rs_plovdiv",
@@ -18,8 +18,8 @@
    "phase": 1,
    "years": "2020-2015",
    "state": "върви",
-   "at": "2015 вид 01 № 600",
-   "decisions": 3645,
+   "at": "2015 вид 01 № 793",
+   "decisions": 3683,
    "other": 0
   },
   {
