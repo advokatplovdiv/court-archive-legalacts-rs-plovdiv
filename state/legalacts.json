@@ -2,14 +2,14 @@
  "task": 1,
  "year_i": 4,
  "kind_i": 1,
- "n": 1,
- "misses": 0,
+ "n": 287,
+ "misses": 5,
  "done_tasks": [
   "rs_plovdiv"
  ],
  "pause_until": 0,
- "cycle_reqs": 618,
- "disc": 0,
+ "cycle_reqs": 1169,
+ "disc": 1,
  "blocked_runs": 0,
  "gapq": [],
  "gapv": 1,
