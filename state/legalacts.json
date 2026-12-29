@@ -11,12 +11,7 @@
  "cycle_reqs": 580,
  "disc": 0,
  "blocked_runs": 0,
- "gapq": [
-  [
-   1,
-   2015
-  ]
- ],
+ "gapq": [],
  "gapv": 1,
  "gapstats": {
   "rs_plovdiv": {
@@ -78,6 +73,11 @@
     "acts": 0
    },
    "2016": {
+    "probed": 0,
+    "found_cases": 0,
+    "acts": 0
+   },
+   "2015": {
     "probed": 0,
     "found_cases": 0,
     "acts": 0
