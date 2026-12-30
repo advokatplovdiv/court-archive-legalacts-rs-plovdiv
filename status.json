@@ -1,6 +1,6 @@
 {
  "repo": "advokatplovdiv/court-archive-legalacts-rs-plovdiv",
- "updated": "2026-12-30 18:53 UTC",
+ "updated": "2026-12-30 19:05 UTC",
  "tasks": [
   {
    "court": "rs_plovdiv",
@@ -27,7 +27,7 @@
    "label": "РС Пловдив",
    "phase": 1,
    "years": "2013-2013",
-   "state": "върви",
+   "state": "готово",
    "at": "",
    "decisions": 37321,
    "other": 10503
@@ -37,9 +37,9 @@
    "label": "РС Кърджали",
    "phase": 1,
    "years": "2020-2015",
-   "state": "чака",
-   "at": "",
-   "decisions": 0,
+   "state": "върви",
+   "at": "2020 вид 01 № 149",
+   "decisions": 42,
    "other": 0
   },
   {
