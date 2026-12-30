@@ -1,6 +1,6 @@
 {
  "repo": "advokatplovdiv/court-archive-legalacts-rs-plovdiv",
- "updated": "2026-12-30 00:00 UTC",
+ "updated": "2026-12-30 00:36 UTC",
  "tasks": [
   {
    "court": "rs_plovdiv",
@@ -9,8 +9,8 @@
    "years": "2020-2014",
    "state": "готово",
    "at": "",
-   "decisions": 33982,
-   "other": 10165
+   "decisions": 33998,
+   "other": 10171
   },
   {
    "court": "rs_razgrad",
@@ -28,9 +28,9 @@
    "phase": 1,
    "years": "2013-2013",
    "state": "върви",
-   "at": "2013 вид 01 № 290",
-   "decisions": 33982,
-   "other": 10165
+   "at": "2013 вид 01 № 482",
+   "decisions": 33998,
+   "other": 10171
   },
   {
    "court": "rs_kardzhali",
