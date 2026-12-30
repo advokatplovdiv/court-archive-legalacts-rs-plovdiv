@@ -2,14 +2,14 @@
  "task": 2,
  "year_i": 0,
  "kind_i": 1,
- "n": 6340,
+ "n": 6573,
  "misses": 0,
  "done_tasks": [
   "rs_plovdiv",
   "rs_razgrad"
  ],
  "pause_until": 0,
- "cycle_reqs": 486,
+ "cycle_reqs": 1118,
  "disc": 1,
  "blocked_runs": 0,
  "gapq": [],
