@@ -10,16 +10,11 @@
   "rs_plovdiv",
   "rs_kardzhali"
  ],
- "pause_until": 1798836468.1836157,
- "cycle_reqs": 1400,
+ "pause_until": 0,
+ "cycle_reqs": 0,
  "disc": 0,
  "blocked_runs": 0,
- "gapq": [
-  [
-   4,
-   2019
-  ]
- ],
+ "gapq": [],
  "gapv": 1,
  "gapstats": {
   "rs_plovdiv": {
