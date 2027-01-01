@@ -2,8 +2,8 @@
  "task": 4,
  "year_i": 5,
  "kind_i": 0,
- "n": 454,
- "misses": 8,
+ "n": 706,
+ "misses": 7,
  "done_tasks": [
   "rs_plovdiv",
   "rs_razgrad",
@@ -11,7 +11,7 @@
   "rs_kardzhali"
  ],
  "pause_until": 0,
- "cycle_reqs": 392,
+ "cycle_reqs": 934,
  "disc": 1,
  "blocked_runs": 0,
  "gapq": [],
