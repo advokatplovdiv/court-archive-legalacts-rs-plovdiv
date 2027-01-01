@@ -1,17 +1,18 @@
 {
- "task": 3,
- "year_i": 6,
- "kind_i": 0,
- "n": 1,
- "misses": 0,
+ "task": 4,
+ "year_i": 0,
+ "kind_i": 1,
+ "n": 324,
+ "misses": 22,
  "done_tasks": [
   "rs_plovdiv",
   "rs_razgrad",
-  "rs_plovdiv"
+  "rs_plovdiv",
+  "rs_kardzhali"
  ],
  "pause_until": 0,
- "cycle_reqs": 555,
- "disc": 0,
+ "cycle_reqs": 1020,
+ "disc": 1,
  "blocked_runs": 0,
  "gapq": [],
  "gapv": 1,
@@ -122,5 +123,6 @@
     "acts": 0
    }
   }
- }
+ },
+ "empty_run": 0
 }
