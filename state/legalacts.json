@@ -1,18 +1,19 @@
 {
- "task": 4,
- "year_i": 6,
+ "task": 5,
+ "year_i": 0,
  "kind_i": 0,
- "n": 1,
- "misses": 0,
+ "n": 474,
+ "misses": 46,
  "done_tasks": [
   "rs_plovdiv",
   "rs_razgrad",
   "rs_plovdiv",
-  "rs_kardzhali"
+  "rs_kardzhali",
+  "rs_gotse_delchev"
  ],
  "pause_until": 0,
- "cycle_reqs": 116,
- "disc": 0,
+ "cycle_reqs": 635,
+ "disc": 1,
  "blocked_runs": 0,
  "gapq": [],
  "gapv": 1,
@@ -156,40 +157,5 @@
    }
   }
  },
- "empty_run": 0,
- "vlist": [
-  [
-   2019,
-   "01"
-  ],
-  [
-   2019,
-   "02"
-  ],
-  [
-   2018,
-   "01"
-  ],
-  [
-   2018,
-   "02"
-  ],
-  [
-   2017,
-   "01"
-  ],
-  [
-   2017,
-   "02"
-  ],
-  [
-   2016,
-   "02"
-  ],
-  [
-   2015,
-   "02"
-  ]
- ],
- "vi": 8
+ "empty_run": 0
 }

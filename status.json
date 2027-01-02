@@ -1,6 +1,6 @@
 {
  "repo": "advokatplovdiv/court-archive-legalacts-rs-plovdiv",
- "updated": "2027-01-01 23:59 UTC",
+ "updated": "2027-01-02 00:29 UTC",
  "tasks": [
   {
    "court": "rs_plovdiv",
@@ -51,7 +51,7 @@
    "label": "РС Гоце Делчев",
    "phase": 1,
    "years": "2020-2015",
-   "state": "върви",
+   "state": "готово",
    "at": "",
    "from": "",
    "decisions": 263,
@@ -62,10 +62,10 @@
    "label": "РС Севлиево",
    "phase": 1,
    "years": "2020-2015",
-   "state": "чака",
-   "at": "",
+   "state": "върви",
+   "at": "2020 вид 01 № 474",
    "from": "",
-   "decisions": 0,
+   "decisions": 41,
    "other": 0
   }
  ]
