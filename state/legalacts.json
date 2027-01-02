@@ -2,8 +2,8 @@
  "task": 5,
  "year_i": 0,
  "kind_i": 0,
- "n": 474,
- "misses": 46,
+ "n": 979,
+ "misses": 23,
  "done_tasks": [
   "rs_plovdiv",
   "rs_razgrad",
@@ -12,7 +12,7 @@
   "rs_gotse_delchev"
  ],
  "pause_until": 0,
- "cycle_reqs": 635,
+ "cycle_reqs": 1174,
  "disc": 1,
  "blocked_runs": 0,
  "gapq": [],
